@@ -1,0 +1,8 @@
+services:
+  wrappedio:
+    build: .
+    restart: unless-stopped
+    environment:
+      - TRAKT_CLIENT_ID=${TRAKT_CLIENT_ID}
+    ports:
+      - "127.0.0.1:3000:3000"
