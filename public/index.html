@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Wrapped 2026 pour Stremio et Nuvio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#14082e;--paper:#fff7ec;--bg:#14082e;--fg:#fff7ec;--ac:#ff5b2e}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{font-family:'Bricolage Grotesque',system-ui,sans-serif;background:var(--bg);color:var(--fg);overflow:hidden;transition:background .5s;-webkit-tap-highlight-color:transparent}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--ac);outline-offset:3px}
+.screen{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:center;padding:max(24px,env(safe-area-inset-top)) 28px max(24px,env(safe-area-inset-bottom));max-width:640px;margin:auto}
+.hide{display:none!important}
+h1{font-size:clamp(3rem,13vw,6.5rem);font-weight:800;line-height:.92;letter-spacing:-.04em;margin-bottom:1rem}
+h2{font-size:clamp(1.6rem,6vw,2.4rem);font-weight:800;letter-spacing:-.02em;line-height:1.05}
+p.sub{font-size:1.1rem;opacity:.8;max-width:30ch;margin-bottom:1.6rem}
+.tabs{display:flex;gap:8px;margin-bottom:14px}
+.tabs button{flex:1;padding:12px;border:2px solid #fff7ec55;border-radius:999px;background:none;cursor:pointer;font-weight:800}
+.tabs button[aria-pressed=true]{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+input{width:100%;padding:14px 16px;border-radius:14px;border:2px solid #fff7ec55;background:#ffffff12;margin-bottom:10px}
+.go{width:100%;padding:16px;border:0;border-radius:999px;background:var(--ac);color:var(--ink);font-weight:800;font-size:1.1rem;cursor:pointer}
+.go:disabled{opacity:.5}
+.err{color:#ffb4a2;min-height:1.5em;margin-top:10px}
+.note{font-size:.85rem;opacity:.65;margin-top:14px;max-width:44ch}
+/* story */
+#story{padding:0;max-width:none}
+.bars{position:absolute;top:max(10px,env(safe-area-inset-top));left:12px;right:12px;display:flex;gap:4px;z-index:3}
+.bars i{flex:1;height:4px;border-radius:2px;background:#0003;overflow:hidden}
+.bars i b{display:block;height:100%;width:0;background:currentColor}
+.bars i.done b{width:100%}
+.bars i.cur b{animation:fill var(--d,6s) linear forwards}
+.paused .bars i.cur b{animation-play-state:paused}
+@keyframes fill{to{width:100%}}
+.slide{flex:1;display:flex;flex-direction:column;justify-content:center;padding:72px 28px 40px;max-width:640px;margin:auto;width:100%}
+.big{font-size:clamp(5rem,30vw,12rem);font-weight:800;line-height:.85;letter-spacing:-.06em;font-variant-numeric:tabular-nums}
+.slide h2+.big,.big+h2{margin-top:.8rem}
+.rank{list-style:none;padding:0;margin-top:1.4rem;display:grid;gap:10px}
+.rank li{display:flex;gap:14px;align-items:baseline;font-size:clamp(1.3rem,5vw,1.9rem);font-weight:800;letter-spacing:-.02em}
+.rank li span{font-size:.9rem;font-weight:400;opacity:.75;margin-left:auto;white-space:nowrap}
+.rank li:first-child{font-size:clamp(1.8rem,7vw,2.8rem)}
+.poster{width:min(46vw,220px);aspect-ratio:2/3;object-fit:cover;border-radius:14px;margin:1.2rem 0;box-shadow:8px 8px 0 #0003}
+.split{display:flex;height:56px;border-radius:999px;overflow:hidden;margin:1.4rem 0;font-weight:800}
+.split div{display:flex;align-items:center;justify-content:center;min-width:12%}
+.tap{position:absolute;top:0;bottom:0;width:35%;z-index:2;background:none;border:0}
+#prev{left:0}#next{right:0;width:65%}
+.end{display:flex;gap:10px;margin-top:1.6rem;position:relative;z-index:4}
+.end button{flex:1;padding:14px;border-radius:999px;border:2px solid currentColor;background:none;font-weight:800;cursor:pointer}
+@media (prefers-reduced-motion:reduce){.bars i.cur b{animation:none;width:100%}body{transition:none}}
+</style>
+</head>
+<body>
+<main id="login" class="screen">
+  <h1>Ton 2026,<br>en streaming.</h1>
+  <p class="sub">Ton récap de l'année sur Stremio et Nuvio, en quelques secondes.</p>
+  <div class="tabs" role="group" aria-label="Source">
+    <button data-s="stremio" aria-pressed="true">Stremio</button>
+    <button data-s="trakt" aria-pressed="false">Nuvio</button>
+    <button data-s="trakt2" aria-pressed="false">Trakt</button>
+  </div>
+  <form id="f">
+    <div id="fs"><input id="em" type="email" placeholder="Email Stremio" autocomplete="username"><input id="pw" type="password" placeholder="Mot de passe Stremio" autocomplete="current-password"></div>
+    <div id="ft" class="hide"><input id="tu" placeholder="Pseudo Trakt (profil public)" autocomplete="off"></div>
+    <button class="go" id="btn">Voir mon récap</button>
+  </form>
+  <p class="err" id="err" role="alert"></p>
+  <p class="note" id="note"></p>
+</main>
+<section id="story" class="screen hide" aria-live="polite">
+  <div class="bars" id="bars"></div>
+  <button class="tap" id="prev" aria-label="Précédent"></button><button class="tap" id="next" aria-label="Suivant"></button>
+  <div class="slide" id="slide"></div>
+</section>
+<script>
+const $=s=>document.querySelector(s), MO=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
+const PAL=[['#ff5b2e','#14082e'],['#2d3bff','#fff7ec'],['#7cf2c2','#14082e'],['#ff3ea5','#14082e'],['#ffe066','#14082e'],['#14082e','#fff7ec']];
+let src='stremio',slides=[],idx=0,timer;
+const NOTES={stremio:"Tes identifiants passent par notre serveur uniquement pour lire ta bibliothèque. Rien n'est stocké.",
+ trakt:"Nuvio se synchronise avec Trakt : active la synchro Trakt dans Nuvio, mets ton profil Trakt en public, et entre ton pseudo.",
+ trakt2:"Ton profil Trakt doit être public. Seul le pseudo est utilisé."};
+function setSrc(s){src=s;document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===s));
+ $('#fs').classList.toggle('hide',s!=='stremio');$('#ft').classList.toggle('hide',s==='stremio');$('#note').textContent=NOTES[s];$('#err').textContent=''}
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>setSrc(b.dataset.s));setSrc('stremio');
+$('#f').onsubmit=async e=>{e.preventDefault();$('#err').textContent='';$('#btn').disabled=true;$('#btn').textContent='Chargement…';
+ try{const r=src==='stremio'?await fetch('/api/stremio',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({email:$('#em').value,password:$('#pw').value})})
+  :await fetch('/api/trakt?user='+encodeURIComponent($('#tu').value));
+  const d=await r.json();if(!r.ok)throw Error(d.error||'Erreur');
+  if(!d.items.length)throw Error("Aucun visionnage trouvé en 2026 sur ce compte.");
+  $('#pw').value='';await build(d)}catch(x){$('#err').textContent=x.message}
+ $('#btn').disabled=false;$('#btn').textContent='Voir mon récap'};
+const fmtH=m=>Math.round(m/60);
+async function genres(items){ // Cinemeta pour les titres sans genres (Stremio)
+ await Promise.all(items.filter(i=>!i.genres&&/^tt/.test(i.id||'')).slice(0,15).map(async i=>{try{const m=await(await fetch(`https://v3-cinemeta.strem.io/meta/${i.type==='movie'?'movie':'series'}/${i.id}.json`)).json();i.genres=m.meta?.genres||[];i.poster=i.poster||m.meta?.poster}catch{}}))}
+async function build(d){
+ const it=d.items.sort((a,b)=>b.minutes-a.minutes),tot=it.reduce((s,i)=>s+i.minutes,0);
+ await genres(it.slice(0,15));
+ const g={};it.forEach(i=>(i.genres||[]).forEach(x=>g[x]=(g[x]||0)+i.minutes));
+ const tg=Object.entries(g).sort((a,b)=>b[1]-a[1]).slice(0,3);
+ const mv=it.filter(i=>i.type==='movie'),sh=it.filter(i=>i.type!=='movie'),mm=mv.reduce((s,i)=>s+i.minutes,0);
+ const mo=Array(12).fill(0);it.forEach(i=>Object.entries(i.months).forEach(([k,v])=>mo[k]+=v));
+ const bm=mo.indexOf(Math.max(...mo)),top=it[0],pct=Math.round(mm/tot*100)||0;
+ slides=[
+  `<h1>2026,<br>c'était<br>du lourd.</h1><h2>On regarde ?</h2>`,
+  `<h2>Tu as passé</h2><div class="big" data-count="${fmtH(tot)}">0</div><h2>heures devant l'écran.</h2><p class="sub" style="margin-top:1rem">Soit ${(tot/1440).toFixed(1).replace('.',',')} jours complets.</p>`,
+  `<h2>Ton titre de l'année</h2>${top.poster?`<img class="poster" src="${top.poster}" alt="">`:''}<h1 style="font-size:clamp(2.4rem,10vw,4.5rem)">${esc(top.name)}</h1><h2>${fmtH(top.minutes)} h${top.watches>1?` · vu ${top.watches} fois`:''}</h2>`,
+  `<h2>Ton top 5</h2><ol class="rank">${it.slice(0,5).map(i=>`<li>${esc(i.name)}<span>${fmtH(i.minutes)} h</span></li>`).join('')}</ol>`,
+  tg.length?`<h2>Tes genres du moment</h2><ol class="rank">${tg.map(([n,v])=>`<li>${esc(n)}<span>${fmtH(v)} h</span></li>`).join('')}</ol>`:null,
+  `<h2>Films ou séries ?</h2><div class="split"><div style="flex:${mm||1};background:var(--fg);color:var(--bg)">${pct}%</div><div style="flex:${tot-mm||1};background:#0004">${100-pct}%</div></div><h2>${mv.length} film${mv.length>1?'s':''}, ${sh.length} série${sh.length>1?'s':''}.</h2>`,
+  mo[bm]?`<h2>Ton mois le plus actif</h2><div class="big" style="font-size:clamp(3.5rem,19vw,8rem)">${MO[bm]}</div><h2>${fmtH(mo[bm])} h rien que là.</h2>`:null,
+  `<h1>À l'année<br>prochaine.</h1><p class="sub">${fmtH(tot)} h, ${it.length} titres.${d.approx?" Stremio ne garde que le cumul par titre : les chiffres sont approximatifs. Avec Trakt, tu auras le détail.":''}</p><div class="end"><button id="sh">Partager</button><button id="re">Recommencer</button></div>`
+ ].filter(Boolean);
+ $('#login').classList.add('hide');$('#story').classList.remove('hide');
+ $('#bars').innerHTML=slides.map(()=>'<i><b></b></i>').join('');idx=0;show();
+}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function show(){clearTimeout(timer);const [bg,fg]=PAL[idx%PAL.length];
+ document.body.style.setProperty('--bg',bg);document.body.style.setProperty('--fg',fg);document.body.style.setProperty('--ac',idx%PAL.length===0?'#fff7ec':'#ff5b2e');
+ document.body.style.background=bg;document.body.style.color=fg;
+ $('#slide').innerHTML=slides[idx];$('#bars').style.color=fg;
+ [...$('#bars').children].forEach((b,i)=>{b.className=i<idx?'done':i===idx?'cur':'';b.style.setProperty('--d','6s')});
+ const c=$('[data-count]');if(c){const n=+c.dataset.count,t0=performance.now(),run=t=>{const p=Math.min((t-t0)/1400,1);c.textContent=Math.round(n*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(run)};matchMedia('(prefers-reduced-motion:reduce)').matches?c.textContent=n:requestAnimationFrame(run)}
+ if(idx<slides.length-1)timer=setTimeout(()=>go(1),6000);
+ const sh=$('#sh');if(sh){sh.onclick=()=>{const t=`Mon Wrapped 2026 : ${$('.big')?.textContent||''} h de streaming !`;navigator.share?navigator.share({text:t,url:location.href}).catch(()=>{}):navigator.clipboard?.writeText(t+' '+location.href)};$('#re').onclick=()=>location.reload()}}
+function go(n){const i=idx+n;if(i<0||i>=slides.length)return;idx=i;show()}
+$('#next').onclick=()=>go(1);$('#prev').onclick=()=>go(-1);
+addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1)});
+</script>
+</body>
+</html>
