@@ -10,8 +10,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-  <link rel="stylesheet" href="/home.css">
-  <script src="/home.js" defer></script>
+  <link rel="stylesheet" href="/home.css?v=3">
+  <script src="/home.js?v=3" defer></script>
 </head>
 <body>
   <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -25,27 +25,27 @@
   </svg>
 
   <div id="intro" role="dialog" aria-modal="true" aria-labelledby="intro-title" hidden>
-    <div class="intro-montage" aria-hidden="true">
-      <figure class="intro-shot intro-shot-left">
-        <img src="/stremio-decouvrir.jpg" width="680" height="395" alt="" decoding="async">
-        <figcaption>Découvrir</figcaption>
-      </figure>
-      <figure class="intro-shot intro-shot-right">
-        <img src="/stremio-episodes.jpg" width="680" height="397" alt="" decoding="async">
-        <figcaption>Épisodes</figcaption>
-      </figure>
-      <figure class="intro-shot intro-shot-front">
-        <img src="/stremio-accueil.jpg" width="820" height="479" alt="" decoding="async" fetchpriority="high">
-        <figcaption>Accueil Stremio</figcaption>
-      </figure>
-    </div>
-    <div class="intro-content">
-      <span class="logo intro-brand">
-        <img src="/logo.svg" width="42" height="42" alt="">
-        <span>wrapped<b>IO</b></span>
-      </span>
-      <p class="intro-year" aria-hidden="true">2026</p>
-      <p id="intro-title">Ton année sur Stremio</p>
+    <div class="intro-stage">
+      <div class="intro-content">
+        <span class="logo intro-brand">
+          <img src="/logo.svg" width="42" height="42" alt="">
+          <span>wrapped<b>IO</b></span>
+        </span>
+        <p class="intro-year" aria-hidden="true">2026</p>
+        <p id="intro-title">Ton année sur Stremio</p>
+      </div>
+      <div class="intro-montage" aria-hidden="true">
+        <figure class="intro-shot intro-shot-left">
+          <img src="/stremio-decouvrir.jpg" width="680" height="395" alt="" decoding="async">
+        </figure>
+        <figure class="intro-shot intro-shot-right">
+          <img src="/stremio-episodes.jpg" width="680" height="397" alt="" decoding="async">
+        </figure>
+        <figure class="intro-shot intro-shot-front">
+          <img src="/stremio-accueil.jpg" width="820" height="479" alt="" decoding="async" fetchpriority="high">
+          <figcaption>Accueil Stremio</figcaption>
+        </figure>
+      </div>
     </div>
     <button class="intro-skip" type="button" id="skip">Passer l’intro</button>
   </div>

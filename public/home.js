@@ -6,9 +6,13 @@ const intro = $('#intro');
 const skip = $('#skip');
 const landing = $('#land');
 const story = $('#story');
-const introKey = 'wrappedio.intro.stremio.2026';
-const introDuration = 4300;
-intro.style.setProperty('--intro-duration', `${introDuration}ms`);
+const introKey = 'wrappedio.intro.stremio.2026.v2';
+const introDuration = 4400;
+const introArtworkReady = Promise.race([
+  Promise.allSettled([...intro.querySelectorAll('.intro-shot img')].map(img => img.decode?.())),
+  new Promise(resolve => setTimeout(resolve, 1500)),
+]);
+let introRun = 0;
 let introTimer;
 let introExitTimer;
 let introReturnFocus;
@@ -20,17 +24,21 @@ function introSeen() {
 
 function playIntro() {
   if (!intro.hidden || !story.hidden) return;
+  const run = ++introRun;
   introReturnFocus = document.activeElement;
   landing.inert = true;
   document.body.classList.add('intro-open');
   intro.hidden = false;
   skip.focus({ preventScroll: true });
   try { sessionStorage.setItem(introKey, '1'); } catch {}
-  introTimer = setTimeout(closeIntro, introDuration);
+  introArtworkReady.then(() => {
+    if (run === introRun) introTimer = setTimeout(closeIntro, introDuration);
+  });
 }
 
 function closeIntro() {
   if (intro.hidden || introExitTimer) return;
+  introRun += 1;
   clearTimeout(introTimer);
   const finish = () => {
     intro.hidden = true;
