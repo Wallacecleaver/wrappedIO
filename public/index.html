@@ -1,206 +1,158 @@
 <!doctype html>
 <html lang="fr">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>wrappedIO · Ton récap 2026 pour Stremio, Nuvio et Trakt</title>
-<meta name="description" content="Découvre tes heures, tes titres et tes genres de 2026 sur Stremio, Nuvio et Trakt.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
-<style>
-:root{--ink:#14082e;--paper:#fff7ec;--coral:#ff5b2e;--cobalt:#2d3bff;--mint:#7cf2c2;--butter:#ffe066;--magenta:#ff3ea5;--bg:var(--ink);--fg:var(--paper);--ac:var(--coral);--on-coral:var(--ink);--line:#fff7ec26}
-body.xmas{--bg:#0b3d2e;--ac:#c1121f;--coral:#c1121f;--cobalt:#0b6b3a;--mint:#ffd166;--butter:#fff7ec;--magenta:#ffd166;--on-coral:#fff7ec}
-*{box-sizing:border-box;margin:0}
-[hidden]{display:none!important}
-html{scroll-behavior:smooth}
-body{font-family:'Bricolage Grotesque',system-ui,sans-serif;background:var(--bg);color:var(--fg);min-height:100vh;transition:background .4s;-webkit-tap-highlight-color:transparent}
-body.inStory{overflow:hidden}
-button,input{font:inherit;color:inherit}
-:focus-visible{outline:3px solid var(--butter);outline-offset:3px}
-a{color:inherit}
-#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
-body.inStory #snow{z-index:21;opacity:.5}
-body.xmas::before{content:"";position:fixed;top:0;left:0;right:0;height:16px;z-index:5;pointer-events:none;background:radial-gradient(circle at 14px 8px,#ff3b30 0 5px,transparent 6px),radial-gradient(circle at 42px 8px,#ffd166 0 5px,transparent 6px),radial-gradient(circle at 70px 8px,#34c759 0 5px,transparent 6px),radial-gradient(circle at 98px 8px,#fff7ec 0 5px,transparent 6px);background-size:112px 16px;background-repeat:repeat-x;filter:drop-shadow(0 0 4px #ffd16699)}
-body.inStory::before{display:none}
-/* intro */
-#intro{position:fixed;inset:0;z-index:100;background:var(--ink);display:grid;place-items:center;text-align:center;overflow:hidden;cursor:pointer;animation:out .75s cubic-bezier(.7,0,.2,1) 2.5s forwards}
-#intro .s{position:absolute;top:0;bottom:0;left:calc(var(--n)*20%);width:20%;transform:scaleY(0);animation:strip 1.5s cubic-bezier(.65,0,.35,1) calc(var(--n)*.08s) forwards}
-#intro .y{position:relative;font-size:clamp(5rem,26vw,16rem);font-weight:800;letter-spacing:-.07em;line-height:.85;color:var(--paper);opacity:0;animation:pop .7s cubic-bezier(.2,.8,.2,1) 1.05s forwards}
-#intro .n{position:relative;margin-top:1rem;font-size:clamp(1.1rem,3vw,1.5rem);font-weight:600;letter-spacing:-.01em;color:var(--paper);opacity:0;animation:pop .6s ease 1.4s forwards}
-#intro button{position:absolute;right:20px;bottom:calc(20px + env(safe-area-inset-bottom));background:none;border:1px solid #fff7ec55;color:var(--paper);padding:8px 16px;border-radius:999px;cursor:pointer;z-index:2;opacity:.8}
-@keyframes strip{0%{transform:scaleY(0);transform-origin:bottom}38%{transform:scaleY(1);transform-origin:bottom}39%{transform:scaleY(1);transform-origin:top}78%,100%{transform:scaleY(0);transform-origin:top}}
-@keyframes pop{from{opacity:0;transform:translateY(28px) scale(.97)}to{opacity:1;transform:none}}
-@keyframes out{to{transform:translateY(-100%)}}
-/* page */
-.wrap{max-width:1120px;margin:auto;padding:0 24px;position:relative;z-index:1}
-header{display:flex;align-items:center;gap:24px;padding:28px 0}
-.logo{font-size:1.5rem;font-weight:800;letter-spacing:-.04em;text-decoration:none}.logo i{color:var(--ac);font-style:normal}
-header nav{margin-left:auto;display:flex;gap:22px;font-weight:600;font-size:.95rem}header nav a{text-decoration:none;opacity:.75}header nav a:hover{opacity:1}
-.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;padding:32px 0 88px}
-h1{font-size:clamp(2.8rem,7.4vw,5.6rem);font-weight:800;letter-spacing:-.05em;line-height:.93;margin-bottom:20px}
-.lead{font-size:1.2rem;line-height:1.5;opacity:.82;max-width:34ch;margin-bottom:30px}
-.card{background:#ffffff12;border:1px solid var(--line);border-radius:26px;padding:22px;max-width:480px;backdrop-filter:blur(8px)}
-.card h2{font-size:1.15rem;font-weight:800;margin-bottom:14px;letter-spacing:-.01em}
-.tabs{display:flex;gap:8px;margin-bottom:14px}
-.tabs button{flex:1;padding:11px;border:2px solid #fff7ec44;border-radius:999px;background:none;cursor:pointer;font-weight:800}
-.tabs button[aria-pressed=true]{background:var(--paper);color:var(--ink);border-color:var(--paper)}
-body.xmas .tabs button[aria-pressed=true]{background:#ffd166;border-color:#ffd166}
-input{width:100%;padding:14px 16px;border-radius:14px;border:2px solid #fff7ec44;background:#ffffff12;margin-bottom:10px}
-.go{width:100%;padding:16px;border:0;border-radius:999px;background:var(--ac);color:var(--on-coral);font-weight:800;font-size:1.05rem;cursor:pointer;transition:transform .15s}
-.go:hover{transform:translateY(-2px)}.go:disabled{opacity:.55;transform:none;cursor:wait}
-.err{color:#ffb4a2;min-height:1.4em;margin-top:8px;font-size:.95rem}
-.note{font-size:.85rem;opacity:.65;line-height:1.45}
-/* cartes de démonstration */
-.stack{position:relative;height:480px}
-.m{position:absolute;width:250px;min-height:260px;padding:22px;border-radius:28px;opacity:0;transform:translateY(46px) rotate(var(--r));box-shadow:10px 12px 0 #0000002e}
-body.ready .m{opacity:1;transform:rotate(var(--r));transition:opacity .7s,transform .9s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--d)*1s)}
-.m span{font-weight:600;font-size:1rem}.m b{display:block;font-size:4.2rem;letter-spacing:-.06em;line-height:.95;margin-top:10px;font-weight:800}
-.m1{--r:-9deg;--d:.05;left:0;top:70px;background:var(--coral);color:var(--on-coral)}
-.m2{--r:7deg;--d:.2;left:200px;top:0;background:var(--cobalt);color:var(--paper)}
-.m3{--r:-3deg;--d:.35;left:96px;top:236px;background:var(--mint);color:var(--ink);z-index:2}
-.m2 b{font-size:2.3rem}
-.ex{position:absolute;right:0;bottom:0;font-size:.8rem;opacity:.55}
-section{padding:72px 0;border-top:1px solid var(--line)}
-section h2{font-size:clamp(1.8rem,4vw,2.6rem);font-weight:800;letter-spacing:-.04em;line-height:1;margin-bottom:34px}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;list-style:none;padding:0;counter-reset:s}
-.steps li{counter-increment:s;padding:24px;border-radius:22px;background:#ffffff0f;border:1px solid var(--line)}
-.steps li::before{content:counter(s);display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--ac);color:var(--on-coral);font-weight:800;margin-bottom:16px}
-.steps b{display:block;font-size:1.2rem;margin-bottom:6px;letter-spacing:-.02em}.steps p{opacity:.75;line-height:1.5}
-.priv{display:grid;grid-template-columns:1fr 1fr;gap:40px}.priv p{font-size:1.1rem;line-height:1.6;opacity:.85}
-footer{padding:36px 0 48px;border-top:1px solid var(--line);font-size:.88rem;opacity:.6}
-/* stories */
-#story{position:fixed;inset:0;z-index:20;overflow:hidden}
-.bars{position:absolute;top:max(10px,env(safe-area-inset-top));left:12px;right:60px;display:flex;gap:4px;z-index:3}
-.bars i{flex:1;height:4px;border-radius:2px;background:#0003;overflow:hidden}
-.bars i b{display:block;height:100%;width:0;background:currentColor}
-.bars i.done b{width:100%}.bars i.cur b{animation:fill 6s linear forwards}
-@keyframes fill{to{width:100%}}
-.x{position:absolute;top:max(2px,calc(env(safe-area-inset-top) - 6px));right:8px;z-index:6;width:44px;height:44px;border:0;background:none;font-size:1.8rem;cursor:pointer;line-height:1}
-.slide{height:100%;display:flex;flex-direction:column;justify-content:center;padding:72px 28px 40px;max-width:640px;margin:auto;width:100%;position:relative;z-index:1}
-.slide h2{font-size:clamp(1.6rem,6vw,2.4rem);font-weight:800;letter-spacing:-.02em;line-height:1.05;margin:0}
-.slide h1{font-size:clamp(3rem,13vw,6.5rem);margin-bottom:1rem}
-.big{font-size:clamp(5rem,30vw,12rem);font-weight:800;line-height:.85;letter-spacing:-.06em;font-variant-numeric:tabular-nums;margin:.5rem 0}
-p.sub{font-size:1.1rem;opacity:.8;max-width:34ch;margin-top:1rem}
-.rank{list-style:none;padding:0;margin-top:1.4rem;display:grid;gap:10px}
-.rank li{display:flex;gap:14px;align-items:baseline;font-size:clamp(1.3rem,5vw,1.9rem);font-weight:800;letter-spacing:-.02em}
-.rank li span{font-size:.9rem;font-weight:400;opacity:.75;margin-left:auto;white-space:nowrap}
-.rank li:first-child{font-size:clamp(1.8rem,7vw,2.8rem)}
-.poster{width:min(46vw,220px);aspect-ratio:2/3;object-fit:cover;border-radius:14px;margin:1.2rem 0;box-shadow:8px 8px 0 #0003}
-.split{display:flex;height:56px;border-radius:999px;overflow:hidden;margin:1.4rem 0;font-weight:800}
-.split div{display:flex;align-items:center;justify-content:center;min-width:12%}
-.tap{position:absolute;top:0;bottom:0;border:0;background:none;z-index:2}
-#prev{left:0;width:35%}#next{right:0;width:65%}
-.end{display:flex;gap:10px;margin-top:1.6rem;position:relative;z-index:4}
-.end button{flex:1;padding:14px;border-radius:999px;border:2px solid currentColor;background:none;font-weight:800;cursor:pointer}
-@media (max-width:860px){.hero{grid-template-columns:1fr;gap:36px;padding-bottom:56px}.stack{display:none}.steps,.priv{grid-template-columns:1fr}header nav{display:none}}
-@media (prefers-reduced-motion:reduce){#intro{display:none}.m{opacity:1;transform:rotate(var(--r))}.bars i.cur b{animation:none;width:100%}*{transition:none!important}}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>wrappedIO · Ton année en streaming</title>
+  <meta name="description" content="Découvre tes heures, tes titres et tes genres de 2026 sur Stremio, Nuvio et Trakt.">
+  <meta name="theme-color" content="#111717">
+  <link rel="icon" href="/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="/home.css">
+  <script src="/home.js" defer></script>
 </head>
 <body>
-<canvas id="snow" aria-hidden="true"></canvas>
-<div id="intro" role="presentation">
-  <i class="s" style="--n:0;background:var(--coral)"></i><i class="s" style="--n:1;background:var(--butter)"></i><i class="s" style="--n:2;background:var(--mint)"></i><i class="s" style="--n:3;background:var(--cobalt)"></i><i class="s" style="--n:4;background:var(--magenta)"></i>
-  <div><div class="y">2026</div><div class="n">wrappedIO</div></div>
-  <button type="button" id="skip">Passer</button>
-</div>
-<div id="land">
-<div class="wrap">
- <header><a class="logo" href="#">wrapped<i>IO</i></a><nav><a href="#how">Comment ça marche</a><a href="#privacy">Confidentialité</a></nav></header>
- <div class="hero">
-  <div>
-   <h1 id="t">Ton année en streaming, racontée.</h1>
-   <p class="lead">Connecte ton compte Stremio, Nuvio ou Trakt et découvre tes heures, tes titres et tes genres de 2026 en quelques secondes.</p>
-   <div class="card">
-    <h2>Génère ton récap</h2>
-    <div class="tabs" role="group" aria-label="Source">
-     <button type="button" data-s="stremio" aria-pressed="true">Stremio</button><button type="button" data-s="trakt" aria-pressed="false">Nuvio</button><button type="button" data-s="trakt2" aria-pressed="false">Trakt</button>
+  <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="icon-replay" viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2.64 7.36M3 4v7h7"/></symbol>
+    <symbol id="icon-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></symbol>
+    <symbol id="icon-film" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 4v16m10-16v16M3 9h4m-4 6h4m10-6h4m-4 6h4"/></symbol>
+    <symbol id="icon-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="icon-bars" viewBox="0 0 24 24"><path d="M5 19v-5m7 5V5m7 14V9"/></symbol>
+    <symbol id="icon-snow" viewBox="0 0 24 24"><path d="M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7M9 4.5l3 3 3-3m-6 15 3-3 3 3M4 10.5l4.1-1.1L7 5.3m13 8.2-4.1 1.1 1.1 4.1M7 18.7l1.1-4.1L4 13.5m13-8.2-1.1 4.1 4.1 1.1"/></symbol>
+    <symbol id="icon-star" viewBox="0 0 24 24"><path d="M12 2c0 6-4 10-10 10 6 0 10 4 10 10 0-6 4-10 10-10-6 0-10-4-10-10Z" fill="currentColor" stroke="none"/></symbol>
+  </svg>
+
+  <div id="intro" role="dialog" aria-modal="true" aria-labelledby="intro-title" hidden>
+    <div class="intro-curtain intro-curtain-top" aria-hidden="true"></div>
+    <div class="intro-curtain intro-curtain-bottom" aria-hidden="true"></div>
+    <div class="intro-content">
+      <span class="logo intro-brand">
+        <img src="/logo.svg" width="42" height="42" alt="">
+        <span>wrapped<b>IO</b></span>
+      </span>
+      <p class="intro-year" aria-hidden="true">2026</p>
+      <p id="intro-title">Ton année en streaming</p>
     </div>
-    <form id="f">
-     <div id="fs"><input id="em" type="email" placeholder="Email Stremio" autocomplete="username" aria-label="Email Stremio"><input id="pw" type="password" placeholder="Mot de passe Stremio" autocomplete="current-password" aria-label="Mot de passe Stremio"></div>
-     <div id="ft" hidden><input id="tu" placeholder="Pseudo Trakt (profil public)" autocomplete="off" aria-label="Pseudo Trakt"></div>
-     <button class="go" id="btn">Voir mon récap</button>
-    </form>
-    <p class="err" id="err" role="alert"></p>
-    <p class="note" id="note"></p>
-   </div>
+    <button class="intro-skip" type="button" id="skip">Passer l’intro</button>
   </div>
-  <div class="stack" aria-hidden="true">
-   <div class="m m1"><span>Tu as passé</span><b>765 h</b><span>devant l'écran</span></div>
-   <div class="m m2"><span>Ton titre de l'année</span><b>Breaking Bad</b></div>
-   <div class="m m3"><span>Films ou séries ?</span><b>58 %</b><span>de séries</span></div>
-   <span class="ex">Exemple</span>
+
+  <div id="land">
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="logo" href="/" aria-label="wrappedIO, accueil">
+          <img src="/logo.svg" width="38" height="38" alt="">
+          <span>wrapped<b>IO</b></span>
+        </a>
+        <nav aria-label="Navigation principale">
+          <a href="#how">Comment ça marche</a>
+          <a href="#privacy">Confidentialité</a>
+        </nav>
+        <button class="replay" type="button" id="replay">
+          <svg class="icon" aria-hidden="true"><use href="#icon-replay"/></svg>
+          <span>Rejouer l’intro</span>
+        </button>
+      </div>
+      <div class="garland" aria-hidden="true"></div>
+    </header>
+
+    <main class="wrap">
+      <div class="hero">
+        <div class="hero-copy">
+          <p class="edition">
+            <svg class="icon edition-film" aria-hidden="true"><use href="#icon-film"/></svg>
+            <svg class="icon edition-snow" aria-hidden="true"><use href="#icon-snow"/></svg>
+            <span id="edition-label">Récap streaming 2026</span>
+          </p>
+          <h1>Ton année<br>en <em>streaming.</em></h1>
+          <p class="lead">Retrouve tes heures de visionnage, tes titres favoris et les genres qui ont marqué ton année.</p>
+          <div class="card">
+            <h2>Génère ton récap</h2>
+            <div class="tabs" role="group" aria-label="Source du récap">
+              <button type="button" data-s="stremio" aria-pressed="true" aria-controls="fs">Stremio</button>
+              <button type="button" data-s="nuvio" aria-pressed="false" aria-controls="ft">Nuvio</button>
+              <button type="button" data-s="trakt" aria-pressed="false" aria-controls="ft">Trakt</button>
+            </div>
+            <form id="f">
+              <div class="fields" id="fs">
+                <label>Email Stremio
+                  <input id="em" type="email" placeholder="toi@exemple.fr" autocomplete="username" required>
+                </label>
+                <label>Mot de passe Stremio
+                  <input id="pw" type="password" placeholder="••••••••" autocomplete="current-password" required>
+                </label>
+              </div>
+              <div class="fields" id="ft" hidden>
+                <label>Pseudo Trakt
+                  <input id="tu" type="text" placeholder="Ton pseudo" autocomplete="off" autocapitalize="none" spellcheck="false" required disabled>
+                </label>
+              </div>
+              <button class="go" type="submit" id="btn">Voir mon récap</button>
+            </form>
+            <p class="err" id="err" role="alert"></p>
+            <p class="note">
+              <svg class="icon" aria-hidden="true"><use href="#icon-lock"/></svg>
+              <span id="note">Tes identifiants servent à lire ta bibliothèque. Ils ne sont jamais enregistrés.</span>
+            </p>
+          </div>
+        </div>
+
+        <div class="preview">
+          <div class="orbit" aria-hidden="true"></div>
+          <svg class="icon preview-star" aria-hidden="true"><use href="#icon-star"/></svg>
+          <svg class="icon preview-snow" aria-hidden="true"><use href="#icon-snow"/></svg>
+          <figure class="preview-frame" aria-labelledby="preview-title">
+            <figcaption class="preview-caption" id="preview-title">Aperçu du récap</figcaption>
+            <div class="preview-cover">
+              <img src="/heure-bleue.jpg" width="960" height="540" alt="" fetchpriority="high">
+              <div class="preview-title">
+                <span>Titre de l’année</span>
+                <strong>L’Heure bleue</strong>
+              </div>
+            </div>
+            <div class="preview-stats">
+              <div class="preview-stat watch-time">
+                <svg class="icon" aria-hidden="true"><use href="#icon-clock"/></svg>
+                <strong>765 <small>h</small></strong>
+                <span>devant l’écran</span>
+              </div>
+              <div class="preview-stat series-share">
+                <svg class="icon" aria-hidden="true"><use href="#icon-bars"/></svg>
+                <strong>58 <small>%</small></strong>
+                <span>de séries</span>
+              </div>
+            </div>
+          </figure>
+        </div>
+      </div>
+
+      <section class="info" id="how">
+        <h2>Comment ça marche</h2>
+        <ol class="steps">
+          <li><b>Choisis ta source</b><p>Sélectionne le service sur lequel tu regardes tes films et séries.</p></li>
+          <li><b>Renseigne ton compte</b><p>Utilise tes identifiants Stremio ou le pseudo de ton profil public Trakt.</p></li>
+          <li><b>Découvre ton récap</b><p>Parcours tes stats en stories, puis partage ton bilan.</p></li>
+        </ol>
+      </section>
+
+      <section class="info privacy" id="privacy">
+        <h2>Tes données restent à toi.</h2>
+        <div>
+          <p>Tes identifiants servent uniquement à lire ta bibliothèque et ne sont jamais enregistrés.</p>
+          <p>Seuls des compteurs anonymes sont conservés pour mesurer l’utilisation du site.</p>
+        </div>
+      </section>
+      <footer>wrappedIO · Projet indépendant, non affilié à Stremio, Nuvio ni Trakt.</footer>
+    </main>
   </div>
- </div>
- <section id="how"><h2>Trois étapes, trente secondes.</h2>
-  <ol class="steps"><li><b>Choisis ta source</b><p>Stremio, Nuvio ou Trakt : prends celle où tu regardes tes contenus.</p></li><li><b>Connecte-toi</b><p>Email et mot de passe pour Stremio, simple pseudo pour Nuvio et Trakt.</p></li><li><b>Découvre ton récap</b><p>Une série de slides à parcourir, prête à partager.</p></li></ol>
- </section>
- <section id="privacy"><h2>Tes données restent à toi.</h2>
-  <div class="priv"><p>Tes identifiants servent uniquement à lire ta bibliothèque, puis ils sont oubliés. Ils ne sont jamais enregistrés.</p><p>On garde seulement des compteurs anonymes, pour savoir combien de récaps sont générés. Aucun titre, aucun pseudo, aucun compte.</p></div>
- </section>
- <footer>wrappedIO · Projet indépendant, non affilié à Stremio, Nuvio ni Trakt.</footer>
-</div>
-</div>
-<section id="story" hidden aria-live="polite" style="padding:0;border:0">
-  <div class="bars" id="bars"></div>
-  <button class="x" id="close" aria-label="Fermer le récap">×</button>
-  <button class="tap" id="prev" aria-label="Précédent"></button><button class="tap" id="next" aria-label="Suivant"></button>
-  <div class="slide" id="slide"></div>
-</section>
-<script>
-const $=s=>document.querySelector(s),MO=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
-const PAL0=[['#ff5b2e','#14082e'],['#2d3bff','#fff7ec'],['#7cf2c2','#14082e'],['#ff3ea5','#14082e'],['#ffe066','#14082e'],['#14082e','#fff7ec']];
-let PAL=PAL0,xmas=false,src='stremio',slides=[],idx=0,timer;
-const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
-/* intro */
-function endIntro(){const i=$('#intro');if(i)i.remove();document.body.classList.add('ready');sessionStorage.setItem('seen','1')}
-if(RM||sessionStorage.getItem('seen')){endIntro()}else{setTimeout(endIntro,3300);$('#intro').onclick=endIntro}
-/* formulaire */
-const NOTES={stremio:"Tes identifiants passent par notre serveur uniquement pour lire ta bibliothèque. Rien n'est stocké.",trakt:"Nuvio se synchronise avec Trakt : active la synchro Trakt dans Nuvio, mets ton profil Trakt en public, puis entre ton pseudo.",trakt2:"Ton profil Trakt doit être public. Seul le pseudo est utilisé."};
-function setSrc(s){src=s;document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===s));$('#fs').hidden=s!=='stremio';$('#ft').hidden=s==='stremio';$('#note').textContent=NOTES[s];$('#err').textContent=''}
-document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>setSrc(b.dataset.s));setSrc('stremio');
-$('#f').onsubmit=async e=>{e.preventDefault();$('#err').textContent='';$('#btn').disabled=true;$('#btn').textContent='Chargement…';
- try{const r=src==='stremio'?await fetch('/api/stremio',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({email:$('#em').value,password:$('#pw').value})}):await fetch('/api/trakt?user='+encodeURIComponent($('#tu').value));
-  const d=await r.json().catch(()=>({}));if(!r.ok)throw Error(d.error||'Une erreur est survenue. Réessaie.');
-  if(!d.items.length)throw Error("Aucun visionnage trouvé en 2026 sur ce compte.");
-  $('#pw').value='';await build(d)}catch(x){$('#err').textContent=x.message}
- $('#btn').disabled=false;$('#btn').textContent='Voir mon récap'};
-/* récap */
-const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),fmtH=m=>Math.round(m/60);
-async function genres(items){await Promise.all(items.filter(i=>!i.genres&&/^tt/.test(i.id||'')).slice(0,15).map(async i=>{try{const m=await(await fetch(`https://v3-cinemeta.strem.io/meta/${i.type==='movie'?'movie':'series'}/${i.id}.json`)).json();i.genres=m.meta?.genres||[];i.poster=i.poster||m.meta?.poster}catch{}}))}
-async function build(d){
- const it=d.items.sort((a,b)=>b.minutes-a.minutes),tot=it.reduce((s,i)=>s+i.minutes,0);await genres(it.slice(0,15));
- const g={};it.forEach(i=>(i.genres||[]).forEach(x=>g[x]=(g[x]||0)+i.minutes));const tg=Object.entries(g).sort((a,b)=>b[1]-a[1]).slice(0,3);
- const mv=it.filter(i=>i.type==='movie'),sh=it.filter(i=>i.type!=='movie'),mm=mv.reduce((s,i)=>s+i.minutes,0);
- const mo=Array(12).fill(0);it.forEach(i=>Object.entries(i.months).forEach(([k,v])=>mo[k]+=v));const bm=mo.indexOf(Math.max(...mo)),top=it[0],pct=Math.round(mm/tot*100)||0;
- slides=[
-  xmas?`<h1>2026,<br>sous le<br>sapin.</h1><h2>On déballe ?</h2>`:`<h1>2026,<br>c'était<br>du lourd.</h1><h2>On regarde ?</h2>`,
-  `<h2>Tu as passé</h2><div class="big" data-count="${fmtH(tot)}">0</div><h2>heures devant l'écran.</h2><p class="sub">Soit ${(tot/1440).toFixed(1).replace('.',',')} jours complets.</p>`,
-  `<h2>Ton titre de l'année</h2>${top.poster?`<img class="poster" src="${top.poster}" alt="">`:''}<h1 style="font-size:clamp(2.4rem,10vw,4.5rem)">${esc(top.name)}</h1><h2>${fmtH(top.minutes)} h${top.watches>1?` · vu ${top.watches} fois`:''}</h2>`,
-  `<h2>Ton top 5</h2><ol class="rank">${it.slice(0,5).map(i=>`<li>${esc(i.name)}<span>${fmtH(i.minutes)} h</span></li>`).join('')}</ol>`,
-  tg.length?`<h2>Tes genres du moment</h2><ol class="rank">${tg.map(([n,v])=>`<li>${esc(n)}<span>${fmtH(v)} h</span></li>`).join('')}</ol>`:null,
-  `<h2>Films ou séries ?</h2><div class="split"><div style="flex:${mm||1};background:var(--sfg);color:var(--sbg)">${pct}%</div><div style="flex:${tot-mm||1};background:#0004">${100-pct}%</div></div><h2>${mv.length} film${mv.length>1?'s':''}, ${sh.length} série${sh.length>1?'s':''}.</h2>`,
-  mo[bm]?`<h2>Ton mois le plus actif</h2><div class="big" style="font-size:clamp(3.5rem,19vw,8rem)">${MO[bm]}</div><h2>${fmtH(mo[bm])} h rien que là.</h2>`:null,
-  `<h1>${xmas?'Joyeuses<br>fêtes.':'À l\'année<br>prochaine.'}</h1><p class="sub">${fmtH(tot)} h, ${it.length} titres.${d.approx?" Stremio ne garde que le cumul par titre : les chiffres sont approximatifs. Avec Trakt, tu auras le détail.":''}</p><div class="end"><button id="sh">Partager</button><button id="re">Fermer</button></div>`
- ].filter(Boolean);
- document.body.classList.add('inStory');$('#land').hidden=true;$('#story').hidden=false;$('#bars').innerHTML=slides.map(()=>'<i><b></b></i>').join('');idx=0;show()}
-function closeStory(){clearTimeout(timer);$('#story').hidden=true;$('#land').hidden=false;document.body.classList.remove('inStory');scrollTo(0,0)}
-function show(){clearTimeout(timer);const [bg,fg]=PAL[idx%PAL.length],st=$('#story');
- st.style.background=bg;st.style.color=fg;st.style.setProperty('--sbg',bg);st.style.setProperty('--sfg',fg);
- $('#slide').innerHTML=slides[idx];
- [...$('#bars').children].forEach((b,i)=>b.className=i<idx?'done':i===idx?'cur':'');
- const c=$('[data-count]');if(c){const n=+c.dataset.count,t0=performance.now(),run=t=>{const p=Math.min((t-t0)/1400,1);c.textContent=Math.round(n*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(run)};RM?c.textContent=n:requestAnimationFrame(run)}
- if(idx<slides.length-1)timer=setTimeout(()=>go(1),6000);
- const sh=$('#sh');if(sh){sh.onclick=()=>{const t=`Mon récap 2026 : ${slides[1].match(/data-count="(\d+)"/)?.[1]||''} h de streaming !`;navigator.share?navigator.share({text:t,url:location.origin}).catch(()=>{}):navigator.clipboard?.writeText(t+' '+location.origin)};$('#re').onclick=closeStory}}
-function go(n){const i=idx+n;if(i<0||i>=slides.length)return;idx=i;show()}
-$('#next').onclick=()=>go(1);$('#prev').onclick=()=>go(-1);$('#close').onclick=closeStory;
-addEventListener('keydown',e=>{if($('#story').hidden)return;if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1);if(e.key==='Escape')closeStory()});
-$('#skip').onclick=e=>{e.stopPropagation();endIntro()};
-/* mode Noël */
-function startXmas(){xmas=true;document.body.classList.add('xmas');PAL=[['#c1121f','#fff7ec'],['#0b6b3a','#fff7ec'],['#14082e','#ffd166'],['#fff7ec','#c1121f'],['#ffd166','#14082e'],['#0b6b3a','#ffd166']];
- $('#t').textContent='Ton année en streaming, sous le sapin.';if(RM)return;
- const c=$('#snow'),x=c.getContext('2d');let f=[];const rs=()=>{c.width=innerWidth;c.height=innerHeight;f=Array.from({length:Math.min(90,innerWidth/8)},()=>({x:Math.random()*c.width,y:Math.random()*c.height,r:1+Math.random()*2.5,v:.4+Math.random()*1.1,d:Math.random()*6}))};rs();addEventListener('resize',rs);
- (function t(){x.clearRect(0,0,c.width,c.height);x.fillStyle='#fff';x.globalAlpha=.85;for(const p of f){p.y+=p.v;p.d+=.01;p.x+=Math.sin(p.d)*.5;if(p.y>c.height){p.y=-5;p.x=Math.random()*c.width}x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fill()}requestAnimationFrame(t)})()}
-fetch('/api/config').then(r=>r.json()).then(c=>{if(c.christmas)startXmas()}).catch(()=>{});
-</script>
+
+  <section id="story" role="dialog" aria-modal="true" aria-label="Ton récap 2026" hidden>
+    <div class="bars" id="bars" aria-hidden="true"></div>
+    <button class="x" id="close" type="button" aria-label="Fermer le récap">×</button>
+    <button class="tap" id="prev" type="button" aria-label="Slide précédente"></button>
+    <button class="tap" id="next" type="button" aria-label="Slide suivante"></button>
+    <div class="slide" id="slide" aria-live="polite"></div>
+  </section>
 </body>
 </html>
