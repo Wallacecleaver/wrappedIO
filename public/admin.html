@@ -1,53 +1,108 @@
 <!doctype html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
-<title>Dashboard · wrappedIO</title>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,800&display=swap" rel="stylesheet">
+<title>Tableau de bord · wrappedIO</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#14082e;--paper:#fff7ec;--ac:#ff5b2e}
+:root{--ink:#14082e;--paper:#fff7ec;--coral:#ff5b2e;--cobalt:#2d3bff;--mint:#7cf2c2;--butter:#ffe066;--card:#ffffff0f;--line:#fff7ec1f}
 *{box-sizing:border-box;margin:0}
-body{font-family:'Bricolage Grotesque',system-ui,sans-serif;background:var(--ink);color:var(--paper);padding:28px 20px;max-width:760px;margin:auto}
-h1{font-size:2rem;font-weight:800;letter-spacing:-.03em;margin-bottom:20px}
-h2{font-size:1.1rem;font-weight:800;margin:28px 0 12px}
-input,button{font:inherit;color:inherit}
-:focus-visible{outline:3px solid var(--ac);outline-offset:3px}
-#login{display:flex;gap:8px;max-width:420px}
-input{flex:1;padding:12px 14px;border-radius:12px;border:2px solid #fff7ec55;background:#ffffff12}
-.btn{padding:12px 20px;border:0;border-radius:999px;background:var(--ac);color:var(--ink);font-weight:800;cursor:pointer}
-.err{color:#ffb4a2;margin-top:10px;min-height:1.4em}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
-.k{background:#ffffff12;border-radius:16px;padding:16px}.k b{display:block;font-size:2.4rem;letter-spacing:-.04em;line-height:1}.k span{opacity:.7;font-size:.9rem}
-.chart{display:flex;align-items:flex-end;gap:6px;height:140px;background:#ffffff0c;border-radius:16px;padding:14px}
-.chart div{flex:1;background:var(--ac);border-radius:6px 6px 0 0;min-height:3px;position:relative}
-.chart div i{position:absolute;top:-1.3em;left:0;right:0;text-align:center;font-style:normal;font-size:.75rem}
-.axis{display:flex;gap:6px;padding:4px 14px;font-size:.7rem;opacity:.6}.axis span{flex:1;text-align:center}
-table{width:100%;border-collapse:collapse;font-size:.92rem}td,th{padding:8px 6px;text-align:left;border-bottom:1px solid #fff7ec22}th{font-weight:800}
-.tog{display:flex;align-items:center;gap:14px;background:#ffffff12;border-radius:16px;padding:16px}
-.tog p{flex:1}.tog small{display:block;opacity:.7}
-.sw{width:58px;height:32px;border-radius:999px;border:0;background:#fff7ec44;position:relative;cursor:pointer;transition:background .2s}
-.sw::after{content:"";position:absolute;top:4px;left:4px;width:24px;height:24px;border-radius:50%;background:var(--paper);transition:transform .2s}
-.sw[aria-checked=true]{background:#0b9d58}.sw[aria-checked=true]::after{transform:translateX(26px)}
-@media (prefers-reduced-motion:reduce){.sw,.sw::after{transition:none}}
+[hidden]{display:none!important}
+body{font-family:'Bricolage Grotesque',system-ui,sans-serif;background:radial-gradient(900px 500px at 85% -10%,#2d3bff33,transparent 60%),radial-gradient(700px 400px at -10% 10%,#ff5b2e22,transparent 60%),var(--ink);background-attachment:fixed;color:var(--paper);min-height:100vh;padding:max(20px,env(safe-area-inset-top)) 20px 48px}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--butter);outline-offset:3px}
+.wrap{max-width:1040px;margin:auto}
+/* connexion */
+#login{min-height:80vh;display:grid;place-items:center}
+#login form{width:min(380px,100%);display:grid;gap:12px}
+#login h1{font-size:clamp(2.6rem,10vw,3.6rem);font-weight:800;letter-spacing:-.04em;line-height:.95;margin-bottom:6px}
+#login p{opacity:.7;margin-bottom:8px}
+input{padding:14px 16px;border-radius:14px;border:2px solid #fff7ec44;background:#ffffff10}
+.btn{padding:14px 22px;border:0;border-radius:999px;background:var(--coral);color:var(--ink);font-weight:800;cursor:pointer}
+.ghost{background:none;border:2px solid #fff7ec44;color:var(--paper);padding:9px 16px;font-weight:600}
+.err{color:#ffb4a2;min-height:1.4em;font-size:.95rem}
+/* en-tête */
+header{display:flex;align-items:center;gap:14px;padding:6px 0 26px;flex-wrap:wrap}
+.brand{font-size:1.7rem;font-weight:800;letter-spacing:-.04em}
+.brand small{font-weight:400;font-size:1rem;opacity:.6;letter-spacing:0;margin-left:8px}
+.sp{flex:1}
+.live{display:flex;align-items:center;gap:8px;font-size:.88rem;opacity:.75}
+.live i{width:8px;height:8px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 0 #7cf2c288;animation:pulse 2.4s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 8px #7cf2c200}}
+/* grille */
+.g{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}
+.c{border-radius:22px;padding:22px;min-width:0}
+.k{display:flex;flex-direction:column;justify-content:space-between;min-height:150px}
+.k b{font-size:clamp(2.8rem,7vw,4.4rem);font-weight:800;letter-spacing:-.06em;line-height:.9;font-variant-numeric:tabular-nums}
+.k span{font-size:1rem;font-weight:600}
+.k1{grid-column:1/7;grid-row:1/3;background:var(--coral);color:var(--ink)}.k1 b{font-size:clamp(4rem,11vw,7rem)}
+.k2{grid-column:7/13;background:var(--cobalt)}
+.k3{grid-column:7/10;background:var(--mint);color:var(--ink)}
+.k4{grid-column:10/13;background:var(--butter);color:var(--ink)}
+.k2 b{font-size:clamp(3.4rem,9vw,5.6rem)}
+.p{background:var(--card);border:1px solid var(--line)}
+.chart{grid-column:span 8}.split{grid-column:span 4}.noel{grid-column:span 12}.rec{grid-column:span 12}
+h2{font-size:1.15rem;font-weight:800;letter-spacing:-.01em;margin-bottom:4px}
+.hint{opacity:.65;font-size:.9rem;margin-bottom:14px}
+svg{width:100%;height:auto;display:block}
+svg text{fill:#fff7ec;opacity:.55;font-size:11px;font-family:inherit}
+.bar{display:flex;height:44px;border-radius:999px;overflow:hidden;margin:18px 0 16px;background:#ffffff14}
+.bar div{display:flex;align-items:center;justify-content:center;font-weight:800;color:var(--ink);min-width:0;transition:flex .5s}
+.lg{display:grid;gap:8px;font-size:.95rem}.lg div{display:flex;align-items:center;gap:10px}.lg i{width:12px;height:12px;border-radius:4px}.lg span{margin-left:auto;font-weight:800}
+/* Noël */
+.noel{display:flex;align-items:center;gap:16px;transition:background .3s,border-color .3s}
+.noel.on{background:linear-gradient(100deg,#c1121f66,#0b6b3a66);border-color:#ffd16680}
+.noel .ic{font-size:2rem;line-height:1}.noel p{flex:1}.noel small{display:block;opacity:.7;margin-top:2px}
+.sw{width:62px;height:34px;border-radius:999px;border:0;background:#fff7ec44;position:relative;cursor:pointer;flex:none;transition:background .2s}
+.sw::after{content:"";position:absolute;top:4px;left:4px;width:26px;height:26px;border-radius:50%;background:var(--paper);transition:transform .2s}
+.sw[aria-checked=true]{background:#1fb86a}.sw[aria-checked=true]::after{transform:translateX(28px)}
+/* tableau */
+table{width:100%;border-collapse:collapse;font-size:.95rem;margin-top:8px}
+th,td{padding:12px 8px;text-align:left;border-bottom:1px solid var(--line)}th{font-weight:600;opacity:.6;font-size:.88rem}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.chip{display:inline-block;padding:3px 12px;border-radius:999px;color:var(--ink);font-weight:800;font-size:.85rem}
+.empty{padding:28px 8px;opacity:.6}
+@media (max-width:820px){.k1,.k2{grid-column:span 12;grid-row:auto}.k3,.k4{grid-column:span 6}.chart,.split{grid-column:span 12}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
-<h1>Dashboard wrappedIO</h1>
-<form id="login"><input id="pw" type="password" placeholder="Mot de passe admin" autocomplete="current-password"><button class="btn">Entrer</button></form>
-<p class="err" id="err" role="alert"></p>
+<div class="wrap">
+<section id="login"><form id="lf"><h1>wrappedIO</h1><p>Entre le mot de passe admin pour voir les stats.</p><input id="pw" type="password" placeholder="Mot de passe" autocomplete="current-password" aria-label="Mot de passe admin"><button class="btn">Se connecter</button><p class="err" id="err" role="alert"></p></form></section>
 <main id="app" hidden>
- <div class="tog"><p><b>Mode Noël</b><small>Neige et couleurs de fête sur le site public.</small></p><button class="sw" id="sw" role="switch" aria-checked="false" aria-label="Mode Noël"></button></div>
- <h2>Récaps générés</h2><div class="kpis" id="k"></div>
- <h2>14 derniers jours</h2><div class="chart" id="c"></div><div class="axis" id="a"></div>
- <h2>Derniers récaps</h2><table><thead><tr><th>Date</th><th>Source</th><th>Titres</th><th>Heures</th></tr></thead><tbody id="r"></tbody></table>
-</main>
+ <header><div class="brand">wrappedIO<small>Tableau de bord</small></div><div class="sp"></div><div class="live"><i></i><span id="upd">En direct</span></div><button class="btn ghost" id="out">Déconnexion</button></header>
+ <div class="g">
+  <div class="c k k1"><span>récaps générés</span><b id="v1">0</b></div>
+  <div class="c k k2"><span>heures de streaming analysées</span><b id="v2">0</b></div>
+  <div class="c k k3"><span>aujourd'hui</span><b id="v3">0</b></div>
+  <div class="c k k4"><span>heures par récap</span><b id="v4">0</b></div>
+  <div class="c p chart"><h2>Activité</h2><p class="hint">Récaps par jour sur les 14 derniers jours</p><div id="ch"></div></div>
+  <div class="c p split"><h2>Sources</h2><p class="hint">D'où viennent les comptes</p><div class="bar" id="bar"></div><div class="lg" id="lg"></div></div>
+  <div class="c p noel" id="nl"><div class="ic" aria-hidden="true">🎄</div><p><b>Mode Noël</b><small id="ns">Neige et couleurs de fête sur le site public.</small></p><button class="sw" id="sw" role="switch" aria-checked="false" aria-label="Mode Noël"></button></div>
+  <div class="c p rec"><h2>Derniers récaps</h2><div id="rc"></div></div>
+ </div>
+ <p class="err" id="err2" role="alert" style="margin-top:14px"></p>
+</main></div>
 <script>
-const $=s=>document.querySelector(s);let tok=sessionStorage.getItem('t')||'';
-async function api(body){const r=await fetch('/api/admin',{method:body?'POST':'GET',headers:{'x-admin-token':tok,'content-type':'application/json'},body:body&&JSON.stringify(body)});const d=await r.json();if(!r.ok)throw Error(d.error);return d}
-function draw(d){$('#login').hidden=true;$('#app').hidden=false;$('#err').textContent='';
- $('#sw').setAttribute('aria-checked',d.christmas);
- const t=d.total;$('#k').innerHTML=[[t.wraps,'récaps'],[t.hours,'heures analysées'],[t.stremio,'via Stremio'],[t.trakt,'via Trakt/Nuvio']].map(([n,l])=>`<div class="k"><b>${n}</b><span>${l}</span></div>`).join('');
- const m=Math.max(1,...d.days.map(x=>x.wraps));$('#c').innerHTML=d.days.map(x=>`<div style="height:${x.wraps/m*100}%" title="${x.date}"><i>${x.wraps}</i></div>`).join('')||'<span style="opacity:.6">Pas encore de données.</span>';
- $('#a').innerHTML=d.days.map(x=>`<span>${x.date.slice(8)}</span>`).join('');
- $('#r').innerHTML=d.recent.map(x=>`<tr><td>${new Date(x.t).toLocaleString('fr-FR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}</td><td>${x.s==='stremio'?'Stremio':'Trakt'}</td><td>${x.n}</td><td>${x.h} h</td></tr>`).join('')||'<tr><td colspan="4" style="opacity:.6">Aucun récap pour l’instant.</td></tr>'}
-async function load(){try{draw(await api())}catch(e){sessionStorage.removeItem('t');$('#login').hidden=false;$('#app').hidden=true;if(tok)$('#err').textContent=e.message}}
-$('#login').onsubmit=e=>{e.preventDefault();tok=$('#pw').value;sessionStorage.setItem('t',tok);$('#pw').value='';load()};
-$('#sw').onclick=async()=>{try{draw(await api({christmas:$('#sw').getAttribute('aria-checked')!=='true'}))}catch(e){$('#err').textContent=e.message}};
-if(tok)load();
+const $=s=>document.querySelector(s);let tok=sessionStorage.getItem('t')||'',timer;
+const iso=d=>d.toISOString().slice(0,10);
+async function api(body){const r=await fetch('/api/admin',{method:body?'POST':'GET',headers:{'x-admin-token':tok,'content-type':'application/json'},body:body&&JSON.stringify(body)});const d=await r.json().catch(()=>({}));if(!r.ok){const e=Error(d.error||'Erreur serveur');e.code=r.status;throw e}return d}
+const ago=t=>{const s=(Date.now()-new Date(t))/1e3;return s<60?'à l\'instant':s<3600?`il y a ${Math.floor(s/60)} min`:s<86400?`il y a ${Math.floor(s/3600)} h`:new Date(t).toLocaleDateString('fr-FR',{day:'numeric',month:'short'})};
+function chart(vals,dates){const W=640,H=220,L=30,B=28,T=14,R=10,m=Math.max(3,...vals),x=i=>L+i*(W-L-R)/(vals.length-1),y=v=>T+(H-T-B)*(1-v/m);
+ const pts=vals.map((v,i)=>[x(i),y(v)]),line=pts.map(p=>p.join(',')).join(' '),area=`M${L},${H-B} L${line.replace(/ /g,' L')} L${W-R},${H-B}Z`;
+ const grid=[0,.5,1].map(f=>{const v=Math.round(m*f),yy=y(v);return`<line x1="${L}" x2="${W-R}" y1="${yy}" y2="${yy}" stroke="#fff7ec" stroke-opacity=".12"/><text x="${L-8}" y="${yy+4}" text-anchor="end">${v}</text>`}).join('');
+ const lb=dates.map((d,i)=>i%2===0||i===dates.length-1?`<text x="${x(i)}" y="${H-8}" text-anchor="middle">${d.slice(8)}</text>`:'').join('');
+ return`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Récaps par jour"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff5b2e" stop-opacity=".55"/><stop offset="1" stop-color="#ff5b2e" stop-opacity="0"/></linearGradient></defs>${grid}<path d="${area}" fill="url(#g)"/><polyline points="${line}" fill="none" stroke="#ff5b2e" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>${pts.map((p,i)=>`<circle cx="${p[0]}" cy="${p[1]}" r="${vals[i]?4.5:0}" fill="#fff7ec"><title>${dates[i]} : ${vals[i]}</title></circle>`).join('')}${lb}</svg>`}
+function draw(d){$('#login').hidden=true;$('#app').hidden=false;$('#err2').textContent='';
+ const t=d.total,dates=Array.from({length:14},(_,i)=>iso(new Date(Date.now()-(13-i)*864e5))),mp=Object.fromEntries(d.days.map(x=>[x.date,x.wraps])),vals=dates.map(k=>mp[k]||0);
+ $('#v1').textContent=t.wraps;$('#v2').textContent=t.hours.toLocaleString('fr-FR');$('#v3').textContent=vals[13];$('#v4').textContent=t.wraps?Math.round(t.hours/t.wraps):0;
+ $('#ch').innerHTML=t.wraps?chart(vals,dates):'<p class="empty">Aucun récap pour l’instant. Génère le tien pour voir la courbe apparaître.</p>';
+ const tot=t.stremio+t.trakt,ps=tot?Math.round(t.stremio/tot*100):0;
+ $('#bar').innerHTML=tot?`<div style="flex:${t.stremio||.001};background:var(--mint)">${t.stremio?ps+'%':''}</div><div style="flex:${t.trakt||.001};background:var(--butter)">${t.trakt?100-ps+'%':''}</div>`:'';
+ $('#lg').innerHTML=`<div><i style="background:var(--mint)"></i>Stremio<span>${t.stremio}</span></div><div><i style="background:var(--butter)"></i>Trakt et Nuvio<span>${t.trakt}</span></div>`;
+ $('#sw').setAttribute('aria-checked',d.christmas);$('#nl').classList.toggle('on',d.christmas);$('#ns').textContent=d.christmas?'Actif : tes visiteurs voient la neige et les couleurs de fête.':'Neige et couleurs de fête sur le site public.';
+ $('#rc').innerHTML=d.recent.length?`<table><thead><tr><th>Quand</th><th>Source</th><th class="n">Titres</th><th class="n">Heures</th></tr></thead><tbody>${d.recent.map(x=>`<tr><td>${ago(x.t)}</td><td><span class="chip" style="background:var(--${x.s==='stremio'?'mint':'butter'})">${x.s==='stremio'?'Stremio':'Trakt'}</span></td><td class="n">${x.n}</td><td class="n">${x.h} h</td></tr>`).join('')}</tbody></table>`:'<p class="empty">Les prochains récaps apparaîtront ici.</p>';
+ $('#upd').textContent='Mis à jour à '+new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})}
+async function load(){try{draw(await api())}catch(e){if(e.code===401||e.code===429||e.code===503){sessionStorage.removeItem('t');clearInterval(timer);$('#login').hidden=false;$('#app').hidden=true;$('#err').textContent=tok?e.message:''}else $('#err2').textContent=e.message}}
+$('#lf').onsubmit=e=>{e.preventDefault();tok=$('#pw').value;sessionStorage.setItem('t',tok);$('#pw').value='';load().then(()=>{clearInterval(timer);timer=setInterval(load,30000)})};
+$('#sw').onclick=async()=>{try{draw(await api({christmas:$('#sw').getAttribute('aria-checked')!=='true'}))}catch(e){$('#err2').textContent=e.message}};
+$('#out').onclick=()=>{sessionStorage.removeItem('t');location.reload()};
+if(tok){load();timer=setInterval(load,30000)}
 </script></body></html>
