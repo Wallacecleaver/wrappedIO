@@ -21,3 +21,7 @@ docker compose up -d --build   # écoute sur 127.0.0.1:3000
 ```
 Reverse proxy HTTPS (Caddy) : `wrapped.tondomaine.fr { reverse_proxy 127.0.0.1:3000 }`
 puis un enregistrement DNS A vers l'IP du VPS (Cloudflare : proxy activé ou non).
+
+## Stockage et dashboard
+- Données dans `DATA_DIR` (`/data`, volume Docker `wrapped-data`) : compteurs anonymes uniquement, jamais d'identifiants.
+- Dashboard : `/admin`, protégé par `ADMIN_PASSWORD` (mets-le dans `.env`). Il affiche les stats et le **mode Noël** (neige + couleurs de fête sur le site public, désactivable d'un clic).

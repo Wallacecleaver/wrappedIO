@@ -1,4 +1,5 @@
 // POST { email, password } -> bibliothèque Stremio normalisée. Identifiants jamais stockés ni loggés.
+const store = require('../lib/store');
 const API = 'https://api.strem.io/api/';
 const call = async (m, body) => {
   const r = await fetch(API + m, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
@@ -20,6 +21,7 @@ module.exports = async (req, res) => {
       items.push({ id: it._id, name: it.name, type: it.type === 'movie' ? 'movie' : 'show', poster: it.poster,
         minutes: Math.round(s.timeWatched / 60000), watches: s.timesWatched || 1, months: { [last.getMonth()]: Math.round(s.timeWatched / 60000) } });
     }
+    try { store.record('stremio', items); } catch {}
     res.json({ source: 'stremio', approx: true, items });
   } catch (e) { res.status(502).json({ error: 'Stremio injoignable pour le moment.' }); }
 };

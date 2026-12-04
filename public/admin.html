@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Dashboard · wrappedIO</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#14082e;--paper:#fff7ec;--ac:#ff5b2e}
+*{box-sizing:border-box;margin:0}
+body{font-family:'Bricolage Grotesque',system-ui,sans-serif;background:var(--ink);color:var(--paper);padding:28px 20px;max-width:760px;margin:auto}
+h1{font-size:2rem;font-weight:800;letter-spacing:-.03em;margin-bottom:20px}
+h2{font-size:1.1rem;font-weight:800;margin:28px 0 12px}
+input,button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--ac);outline-offset:3px}
+#login{display:flex;gap:8px;max-width:420px}
+input{flex:1;padding:12px 14px;border-radius:12px;border:2px solid #fff7ec55;background:#ffffff12}
+.btn{padding:12px 20px;border:0;border-radius:999px;background:var(--ac);color:var(--ink);font-weight:800;cursor:pointer}
+.err{color:#ffb4a2;margin-top:10px;min-height:1.4em}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.k{background:#ffffff12;border-radius:16px;padding:16px}.k b{display:block;font-size:2.4rem;letter-spacing:-.04em;line-height:1}.k span{opacity:.7;font-size:.9rem}
+.chart{display:flex;align-items:flex-end;gap:6px;height:140px;background:#ffffff0c;border-radius:16px;padding:14px}
+.chart div{flex:1;background:var(--ac);border-radius:6px 6px 0 0;min-height:3px;position:relative}
+.chart div i{position:absolute;top:-1.3em;left:0;right:0;text-align:center;font-style:normal;font-size:.75rem}
+.axis{display:flex;gap:6px;padding:4px 14px;font-size:.7rem;opacity:.6}.axis span{flex:1;text-align:center}
+table{width:100%;border-collapse:collapse;font-size:.92rem}td,th{padding:8px 6px;text-align:left;border-bottom:1px solid #fff7ec22}th{font-weight:800}
+.tog{display:flex;align-items:center;gap:14px;background:#ffffff12;border-radius:16px;padding:16px}
+.tog p{flex:1}.tog small{display:block;opacity:.7}
+.sw{width:58px;height:32px;border-radius:999px;border:0;background:#fff7ec44;position:relative;cursor:pointer;transition:background .2s}
+.sw::after{content:"";position:absolute;top:4px;left:4px;width:24px;height:24px;border-radius:50%;background:var(--paper);transition:transform .2s}
+.sw[aria-checked=true]{background:#0b9d58}.sw[aria-checked=true]::after{transform:translateX(26px)}
+@media (prefers-reduced-motion:reduce){.sw,.sw::after{transition:none}}
+</style></head><body>
+<h1>Dashboard wrappedIO</h1>
+<form id="login"><input id="pw" type="password" placeholder="Mot de passe admin" autocomplete="current-password"><button class="btn">Entrer</button></form>
+<p class="err" id="err" role="alert"></p>
+<main id="app" hidden>
+ <div class="tog"><p><b>Mode Noël</b><small>Neige et couleurs de fête sur le site public.</small></p><button class="sw" id="sw" role="switch" aria-checked="false" aria-label="Mode Noël"></button></div>
+ <h2>Récaps générés</h2><div class="kpis" id="k"></div>
+ <h2>14 derniers jours</h2><div class="chart" id="c"></div><div class="axis" id="a"></div>
+ <h2>Derniers récaps</h2><table><thead><tr><th>Date</th><th>Source</th><th>Titres</th><th>Heures</th></tr></thead><tbody id="r"></tbody></table>
+</main>
+<script>
+const $=s=>document.querySelector(s);let tok=sessionStorage.getItem('t')||'';
+async function api(body){const r=await fetch('/api/admin',{method:body?'POST':'GET',headers:{'x-admin-token':tok,'content-type':'application/json'},body:body&&JSON.stringify(body)});const d=await r.json();if(!r.ok)throw Error(d.error);return d}
+function draw(d){$('#login').hidden=true;$('#app').hidden=false;$('#err').textContent='';
+ $('#sw').setAttribute('aria-checked',d.christmas);
+ const t=d.total;$('#k').innerHTML=[[t.wraps,'récaps'],[t.hours,'heures analysées'],[t.stremio,'via Stremio'],[t.trakt,'via Trakt/Nuvio']].map(([n,l])=>`<div class="k"><b>${n}</b><span>${l}</span></div>`).join('');
+ const m=Math.max(1,...d.days.map(x=>x.wraps));$('#c').innerHTML=d.days.map(x=>`<div style="height:${x.wraps/m*100}%" title="${x.date}"><i>${x.wraps}</i></div>`).join('')||'<span style="opacity:.6">Pas encore de données.</span>';
+ $('#a').innerHTML=d.days.map(x=>`<span>${x.date.slice(8)}</span>`).join('');
+ $('#r').innerHTML=d.recent.map(x=>`<tr><td>${new Date(x.t).toLocaleString('fr-FR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}</td><td>${x.s==='stremio'?'Stremio':'Trakt'}</td><td>${x.n}</td><td>${x.h} h</td></tr>`).join('')||'<tr><td colspan="4" style="opacity:.6">Aucun récap pour l’instant.</td></tr>'}
+async function load(){try{draw(await api())}catch(e){sessionStorage.removeItem('t');$('#login').hidden=false;$('#app').hidden=true;if(tok)$('#err').textContent=e.message}}
+$('#login').onsubmit=e=>{e.preventDefault();tok=$('#pw').value;sessionStorage.setItem('t',tok);$('#pw').value='';load()};
+$('#sw').onclick=async()=>{try{draw(await api({christmas:$('#sw').getAttribute('aria-checked')!=='true'}))}catch(e){$('#err').textContent=e.message}};
+if(tok)load();
+</script></body></html>

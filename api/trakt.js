@@ -1,4 +1,5 @@
 // GET ?user=pseudo -> historique Trakt 2026 normalisé (profil Trakt public requis). Var d'env : TRAKT_CLIENT_ID
+const store = require('../lib/store');
 module.exports = async (req, res) => {
   const user = String(req.query.user || '').trim();
   if (!user) return res.status(400).json({ error: 'Pseudo Trakt requis.' });
@@ -21,6 +22,7 @@ module.exports = async (req, res) => {
       if (rows.length < 1000) break;
     }
     res.setHeader('cache-control', 's-maxage=300');
+    try { store.record('trakt', [...map.values()]); } catch {}
     res.json({ source: 'trakt', approx: false, items: [...map.values()] });
   } catch (e) { res.status(502).json({ error: 'Trakt injoignable pour le moment.' }); }
 };

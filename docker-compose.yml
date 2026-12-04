@@ -4,5 +4,10 @@ services:
     restart: unless-stopped
     environment:
       - TRAKT_CLIENT_ID=${TRAKT_CLIENT_ID}
+      - ADMIN_PASSWORD=${ADMIN_PASSWORD}
+    volumes:
+      - wrapped-data:/data
     ports:
       - "127.0.0.1:3000:3000"
+volumes:
+  wrapped-data:
