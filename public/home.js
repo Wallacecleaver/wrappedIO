@@ -2,77 +2,8 @@
 
 const $ = selector => document.querySelector(selector);
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-const intro = $('#intro');
-const skip = $('#skip');
 const landing = $('#land');
 const story = $('#story');
-const introKey = 'wrappedio.intro.stremio.2026.v2';
-const introDuration = 4400;
-const introArtworkReady = Promise.race([
-  Promise.allSettled([...intro.querySelectorAll('.intro-shot img')].map(img => img.decode?.())),
-  new Promise(resolve => setTimeout(resolve, 1500)),
-]);
-let introRun = 0;
-let introTimer;
-let introExitTimer;
-let introReturnFocus;
-
-function introSeen() {
-  try { return sessionStorage.getItem(introKey) === '1'; }
-  catch { return false; }
-}
-
-function playIntro() {
-  if (!intro.hidden || !story.hidden) return;
-  const run = ++introRun;
-  introReturnFocus = document.activeElement;
-  landing.inert = true;
-  document.body.classList.add('intro-open');
-  intro.hidden = false;
-  skip.focus({ preventScroll: true });
-  try { sessionStorage.setItem(introKey, '1'); } catch {}
-  introArtworkReady.then(() => {
-    if (run === introRun) introTimer = setTimeout(closeIntro, introDuration);
-  });
-}
-
-function closeIntro() {
-  if (intro.hidden || introExitTimer) return;
-  introRun += 1;
-  clearTimeout(introTimer);
-  const finish = () => {
-    intro.hidden = true;
-    intro.classList.remove('leaving');
-    introExitTimer = undefined;
-    landing.inert = false;
-    document.body.classList.remove('intro-open');
-    if (introReturnFocus !== document.body) introReturnFocus.focus({ preventScroll: true });
-  };
-  if (reducedMotion.matches) {
-    finish();
-  } else {
-    intro.classList.add('leaving');
-    introExitTimer = setTimeout(finish, 340);
-  }
-}
-
-function playFirstIntro() {
-  if (document.visibilityState === 'hidden') return;
-  document.removeEventListener('visibilitychange', playFirstIntro);
-  if (!location.hash && !reducedMotion.matches && !introSeen()) playIntro();
-}
-
-$('#replay').addEventListener('click', playIntro);
-skip.addEventListener('click', closeIntro);
-intro.addEventListener('keydown', event => {
-  if (event.key === 'Escape') closeIntro();
-  if (event.key === 'Tab') {
-    event.preventDefault();
-    skip.focus();
-  }
-});
-document.addEventListener('visibilitychange', playFirstIntro);
-playFirstIntro();
 
 const form = $('#f');
 const submit = $('#btn');

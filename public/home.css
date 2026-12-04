@@ -323,96 +323,6 @@ footer a { text-underline-offset: .2em; }
   @keyframes snowfall { from { transform: translate3d(0, -1rem, 0); } to { transform: translate3d(3rem, 105dvh, 0); } }
 }
 
-#intro {
-  position: fixed;
-  inset: 0;
-  z-index: 10;
-  isolation: isolate;
-  display: grid;
-  place-items: center;
-  overflow: hidden;
-  padding-block: 1.25rem 4.5rem;
-  background: radial-gradient(ellipse at 70% 44%, #372956 0%, #1b1729 52%, #100f17 85%);
-  color: var(--fg);
-  transition: opacity .32s ease, visibility .32s;
-}
-#intro.leaving { opacity: 0; visibility: hidden; pointer-events: none; }
-@supports (height: 100dvh) {
-  #intro { bottom: auto; height: 100dvh; }
-}
-.intro-stage {
-  display: grid;
-  grid-template-columns: minmax(0, .66fr) minmax(0, 1.34fr);
-  gap: clamp(1.7rem, 3.5vw, 3.4rem);
-  align-items: center;
-  width: min(100% - 5rem, 78rem);
-}
-.intro-montage {
-  display: grid;
-  place-items: center;
-  min-width: 0;
-  padding-block: 2rem;
-  pointer-events: none;
-}
-.intro-shot {
-  --x: 0%;
-  --y: 0%;
-  --turn: 0deg;
-  --delay: 0ms;
-  min-width: 0;
-  width: 73%;
-  grid-area: 1 / 1;
-  margin: 0;
-  padding: clamp(.25rem, .7vw, .5rem);
-  border: 1px solid #9682ea91;
-  border-radius: clamp(.55rem, 1.4vw, 1.15rem);
-  background: #1d1930;
-  box-shadow: 0 1.4rem 3.2rem #080711a8;
-  transform: translate(var(--x), var(--y)) rotate(var(--turn));
-  animation: intro-shot-in 980ms var(--delay) cubic-bezier(.2, .65, .25, 1) both;
-}
-.intro-shot-left { --x: -22%; --y: -20%; --turn: -10deg; --delay: 90ms; }
-.intro-shot-right { --x: 22%; --y: 20%; --turn: 10deg; --delay: 190ms; }
-.intro-shot-front { width: 78%; }
-.intro-shot img { display: block; width: 100%; height: auto; border-radius: .45rem; background: #131125; }
-.intro-shot figcaption {
-  padding: .4rem .38rem .12rem;
-  color: #e0d7ff;
-  font-size: clamp(.7rem, 1.5vw, .9rem);
-  font-weight: 700;
-  line-height: 1.2;
-  text-align: left;
-}
-.intro-content {
-  animation: intro-title-in 700ms cubic-bezier(.18, .8, .32, 1) both;
-}
-.intro-brand { margin-bottom: 1.15rem; }
-.intro-year {
-  margin: 0;
-  font-size: clamp(4.35rem, 11vw, 9.5rem);
-  font-weight: 800;
-  line-height: .86;
-  letter-spacing: -.045em;
-  color: var(--accent);
-}
-#intro-title { margin: .85rem 0 0; color: #e4dafa; font-size: clamp(1.05rem, 2.45vw, 1.55rem); font-weight: 600; }
-.intro-skip {
-  position: absolute;
-  z-index: 3;
-  bottom: calc(1.1rem + env(safe-area-inset-bottom));
-  right: max(1.2rem, env(safe-area-inset-right));
-  border-color: #9a8cba;
-  background: #171622;
-}
-@keyframes intro-shot-in {
-  from {
-    transform: translate(calc(var(--x) * .32), calc(var(--y) * .4 + 1rem)) rotate(calc(var(--turn) * .3)) scale(.9);
-  }
-}
-@keyframes intro-title-in {
-  from { opacity: .7; transform: translateY(.85rem); }
-}
-
 /* Stories du récap */
 #story { position: fixed; inset: 0; z-index: 5; overflow: hidden; }
 .bars {
@@ -495,19 +405,6 @@ footer a { text-underline-offset: .2em; }
   .preview-stat strong { font-size: 2.45rem; }
   .header-inner { gap: .75rem; }
   .site-header nav { gap: 1rem; }
-  .intro-stage {
-    width: min(100% - 1.6rem, 30rem);
-    grid-template-columns: minmax(0, 1fr);
-    gap: clamp(1rem, 4vh, 2.2rem);
-    text-align: center;
-  }
-  .intro-montage { padding-block: 1rem; }
-  .intro-brand { margin-bottom: .85rem; }
-  .intro-year { font-size: clamp(4.3rem, 16vw, 6.2rem); }
-  .intro-shot { width: 75%; }
-  .intro-shot-left { --x: -9%; --y: -22%; --turn: -9deg; }
-  .intro-shot-right { --x: 9%; --y: 22%; --turn: 9deg; }
-  .intro-shot-front { width: 86%; }
 }
 @media (max-width: 36rem) {
   .wrap { width: calc(100% - 2.25rem); }
@@ -522,15 +419,8 @@ footer a { text-underline-offset: .2em; }
   .steps, .privacy { grid-template-columns: 1fr; }
   .privacy { gap: 0; }
 }
-@media (max-height: 34rem) {
-  .intro-stage { gap: 1rem; }
-  .intro-montage { padding-block: .4rem; }
-  .intro-year { font-size: clamp(3.2rem, 10vw, 7.3rem); }
-}
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  #intro { transition: none; }
-  .intro-content, .intro-shot { animation: none; }
   .snowfall { display: none; }
   .bars i.cur b { animation: none; width: 100%; }
 }
