@@ -11,9 +11,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="/home.css?v=4">
-  <link rel="stylesheet" href="/intro.css">
+  <link rel="stylesheet" href="/intro.css?v=2">
   <script src="/home.js?v=4" defer></script>
-  <script src="/intro.js" type="module"></script>
+  <script src="/intro.js?v=2" type="module"></script>
 </head>
 <body>
   <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -26,114 +26,14 @@
     <symbol id="icon-star" viewBox="0 0 24 24"><path d="M12 2c0 6-4 10-10 10 6 0 10 4 10 10 0-6 4-10 10-10-6 0-10-4-10-10Z" fill="currentColor" stroke="none"/></symbol>
   </svg>
 
-  <div id="intro" role="dialog" aria-modal="true" aria-label="Présentation du récap Stremio 2026" hidden>
-    <div class="intro-top">
-      <span class="logo">
-        <img src="/logo.svg" width="38" height="38" alt="">
-        <span>wrapped<b>IO</b></span>
-      </span>
+  <div id="intro" role="dialog" aria-modal="true" aria-labelledby="intro-label" aria-describedby="intro-description" hidden>
+    <h2 class="intro-sr" id="intro-label">Vidéo de présentation du récap Stremio 2026</h2>
+    <p class="intro-sr" id="intro-description">Un aperçu animé de tes heures de visionnage, de tes titres favoris, de tes genres et de la répartition entre films et séries.</p>
+    <video id="intro-video" muted playsinline preload="none" aria-hidden="true"></video>
+    <div class="intro-controls">
+      <button class="intro-skip" type="button" id="intro-play" hidden>Lire la vidéo</button>
       <button class="intro-skip" type="button" id="skip">Passer l’intro</button>
     </div>
-    <div class="intro-viewport">
-      <div class="intro-stage">
-        <section class="intro-scene" data-theme="opening" data-duration="2700">
-          <div class="intro-copy">
-            <p class="intro-kicker">Récap 2026</p>
-            <h2>Ton année sur <em>Stremio.</em></h2>
-            <p>Connecte ton compte pour découvrir ce que tu as regardé cette année.</p>
-          </div>
-          <div class="intro-montage" aria-hidden="true">
-            <div class="intro-shot intro-shot-left">
-              <img src="/stremio-decouvrir.jpg" width="680" height="395" alt="" decoding="async">
-            </div>
-            <div class="intro-shot intro-shot-right">
-              <img src="/stremio-episodes.jpg" width="680" height="397" alt="" decoding="async">
-            </div>
-            <div class="intro-shot intro-shot-front">
-              <img src="/stremio-accueil.jpg" width="820" height="479" alt="" decoding="async" fetchpriority="high">
-            </div>
-          </div>
-        </section>
-
-        <section class="intro-scene" data-theme="hours" data-duration="2700" hidden>
-          <div class="intro-copy">
-            <h2>Tes heures de <em>visionnage.</em></h2>
-            <p>Découvre le temps passé devant l’écran, en heures et en jours.</p>
-          </div>
-          <div class="intro-sample intro-hours" role="img" aria-label="Exemple de récap, 765 heures de visionnage, soit 31,9 jours">
-            <p class="intro-sample-label">Exemple de récap</p>
-            <div class="intro-hours-body">
-              <div>
-                <div class="intro-metric"><span class="intro-hours-count"></span><small>h</small></div>
-                <p>soit 31,9 jours</p>
-              </div>
-              <div class="intro-clock"><span></span></div>
-            </div>
-          </div>
-        </section>
-
-        <section class="intro-scene" data-theme="titles" data-duration="3100" hidden>
-          <div class="intro-copy">
-            <h2>Tes titres les plus <em>regardés.</em></h2>
-            <p>Retrouve ton titre de l’année et le classement de tes films et séries.</p>
-          </div>
-          <div class="intro-sample intro-titles">
-            <p class="intro-sample-label">Exemple de récap</p>
-            <div class="intro-title-cover">
-              <img src="/heure-bleue.jpg" width="960" height="540" alt="" decoding="async">
-              <div><span>Titre de l’année</span><strong>L’Heure bleue</strong></div>
-            </div>
-            <ol class="intro-rank">
-              <li><span>L’Heure bleue</span><b>32 h</b></li>
-              <li><span>Les Jours d’après</span><b>24 h</b></li>
-              <li><span>À contretemps</span><b>18 h</b></li>
-            </ol>
-          </div>
-        </section>
-
-        <section class="intro-scene" data-theme="habits" data-duration="3500" hidden>
-          <div class="intro-copy">
-            <h2>Tes habitudes de <em>visionnage.</em></h2>
-            <p>Compare films et séries, retrouve tes genres favoris et ton mois le plus actif.</p>
-          </div>
-          <div class="intro-sample intro-habits">
-            <p class="intro-sample-label">Exemple de récap</p>
-            <div class="intro-split">
-              <div><strong>58 %</strong><span>de séries</span></div>
-              <div><strong>42 %</strong><span>de films</span></div>
-            </div>
-            <ul class="intro-genres">
-              <li><span>Drame</span><span class="intro-genre-track" aria-hidden="true"><i></i></span><b>121 h</b></li>
-              <li><span>Science-fiction</span><span class="intro-genre-track" aria-hidden="true"><i></i></span><b>87 h</b></li>
-              <li><span>Comédie</span><span class="intro-genre-track" aria-hidden="true"><i></i></span><b>49 h</b></li>
-            </ul>
-            <p class="intro-month">Mois le plus actif <b>Novembre</b></p>
-          </div>
-        </section>
-
-        <section class="intro-scene" data-theme="stories" data-duration="3300" hidden>
-          <div class="intro-copy">
-            <h2>Ton récap, <em>à partager.</em></h2>
-            <p>Parcours tes stats en stories, puis partage ton bilan.</p>
-            <button type="button" class="intro-start" id="intro-start">Créer mon récap</button>
-          </div>
-          <div class="intro-deck" aria-hidden="true">
-            <div class="intro-story-card intro-story-left">Mon genre préféré<strong>Drame</strong></div>
-            <div class="intro-story-card intro-story-right">Mon mois le plus actif<strong>Novembre</strong></div>
-            <div class="intro-story-card intro-story-front">
-              <span class="intro-story-progress"><i></i><i></i><i></i></span>
-              <p>Exemple de story</p>
-              Mon récap 2026<strong>765 h</strong>
-            </div>
-          </div>
-        </section>
-      </div>
-    </div>
-    <div class="intro-controls">
-      <nav class="intro-steps" aria-label="Scènes de l’intro"></nav>
-      <button class="intro-play" id="intro-play" type="button">Pause</button>
-    </div>
-    <p class="intro-announcer" aria-live="polite"></p>
   </div>
 
   <div id="land">
