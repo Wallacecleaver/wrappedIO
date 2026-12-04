@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>wrappedIO · Ton année en streaming</title>
-  <meta name="description" content="Découvre tes heures, tes titres et tes genres de 2026 sur Stremio, Nuvio et Trakt.">
+  <title>wrappedIO · Ton année sur Stremio</title>
+  <meta name="description" content="Découvre tes heures, tes titres et tes genres de 2026 sur Stremio.">
   <meta name="theme-color" content="#111717">
   <link rel="icon" href="/logo.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -25,15 +25,27 @@
   </svg>
 
   <div id="intro" role="dialog" aria-modal="true" aria-labelledby="intro-title" hidden>
-    <div class="intro-curtain intro-curtain-top" aria-hidden="true"></div>
-    <div class="intro-curtain intro-curtain-bottom" aria-hidden="true"></div>
+    <div class="intro-montage" aria-hidden="true">
+      <figure class="intro-shot intro-shot-left">
+        <img src="/stremio-decouvrir.jpg" width="680" height="395" alt="" decoding="async">
+        <figcaption>Découvrir</figcaption>
+      </figure>
+      <figure class="intro-shot intro-shot-right">
+        <img src="/stremio-episodes.jpg" width="680" height="397" alt="" decoding="async">
+        <figcaption>Épisodes</figcaption>
+      </figure>
+      <figure class="intro-shot intro-shot-front">
+        <img src="/stremio-accueil.jpg" width="820" height="479" alt="" decoding="async" fetchpriority="high">
+        <figcaption>Accueil Stremio</figcaption>
+      </figure>
+    </div>
     <div class="intro-content">
       <span class="logo intro-brand">
         <img src="/logo.svg" width="42" height="42" alt="">
         <span>wrapped<b>IO</b></span>
       </span>
       <p class="intro-year" aria-hidden="true">2026</p>
-      <p id="intro-title">Ton année en streaming</p>
+      <p id="intro-title">Ton année sur Stremio</p>
     </div>
     <button class="intro-skip" type="button" id="skip">Passer l’intro</button>
   </div>
@@ -63,19 +75,14 @@
           <p class="edition">
             <svg class="icon edition-film" aria-hidden="true"><use href="#icon-film"/></svg>
             <svg class="icon edition-snow" aria-hidden="true"><use href="#icon-snow"/></svg>
-            <span id="edition-label">Récap streaming 2026</span>
+            <span id="edition-label">Récap 2026</span>
           </p>
-          <h1>Ton année<br>en <em>streaming.</em></h1>
+          <h1>Ton année<br>sur <em>Stremio.</em></h1>
           <p class="lead">Retrouve tes heures de visionnage, tes titres favoris et les genres qui ont marqué ton année.</p>
           <div class="card">
             <h2>Génère ton récap</h2>
-            <div class="tabs" role="group" aria-label="Source du récap">
-              <button type="button" data-s="stremio" aria-pressed="true" aria-controls="fs">Stremio</button>
-              <button type="button" data-s="nuvio" aria-pressed="false" aria-controls="ft">Nuvio</button>
-              <button type="button" data-s="trakt" aria-pressed="false" aria-controls="ft">Trakt</button>
-            </div>
             <form id="f">
-              <div class="fields" id="fs">
+              <div class="fields">
                 <label>Email Stremio
                   <input id="em" type="email" placeholder="toi@exemple.fr" autocomplete="username" required>
                 </label>
@@ -83,17 +90,12 @@
                   <input id="pw" type="password" placeholder="••••••••" autocomplete="current-password" required>
                 </label>
               </div>
-              <div class="fields" id="ft" hidden>
-                <label>Pseudo Trakt
-                  <input id="tu" type="text" placeholder="Ton pseudo" autocomplete="off" autocapitalize="none" spellcheck="false" required disabled>
-                </label>
-              </div>
               <button class="go" type="submit" id="btn">Voir mon récap</button>
             </form>
             <p class="err" id="err" role="alert"></p>
             <p class="note">
               <svg class="icon" aria-hidden="true"><use href="#icon-lock"/></svg>
-              <span id="note">Tes identifiants servent à lire ta bibliothèque. Ils ne sont jamais enregistrés.</span>
+              <span>Tes identifiants servent à lire ta bibliothèque. Ils ne sont jamais enregistrés.</span>
             </p>
           </div>
         </div>
@@ -130,9 +132,9 @@
       <section class="info" id="how">
         <h2>Comment ça marche</h2>
         <ol class="steps">
-          <li><b>Choisis ta source</b><p>Sélectionne le service sur lequel tu regardes tes films et séries.</p></li>
-          <li><b>Renseigne ton compte</b><p>Utilise tes identifiants Stremio ou le pseudo de ton profil public Trakt.</p></li>
-          <li><b>Découvre ton récap</b><p>Parcours tes stats en stories, puis partage ton bilan.</p></li>
+          <li><b>Connecte ton compte Stremio</b><p>Entre l’adresse email et le mot de passe de ton compte.</p></li>
+          <li><b>Parcours ton récap</b><p>Découvre tes heures, tes titres favoris et tes genres en stories.</p></li>
+          <li><b>Partage ton bilan</b><p>Partage ton nombre d’heures de visionnage avec tes amis.</p></li>
         </ol>
       </section>
 
@@ -143,7 +145,10 @@
           <p>Seuls des compteurs anonymes sont conservés pour mesurer l’utilisation du site.</p>
         </div>
       </section>
-      <footer>wrappedIO · Projet indépendant, non affilié à Stremio, Nuvio ni Trakt.</footer>
+      <footer>
+        <span>wrappedIO · Projet indépendant, non affilié à Stremio.</span>
+        <a href="https://blog.stremio.com/stremio-brand-update-app-redesign/">Captures de l’intro</a>
+      </footer>
     </main>
   </div>
 

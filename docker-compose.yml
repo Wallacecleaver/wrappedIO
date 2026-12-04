@@ -3,7 +3,6 @@ services:
     build: .
     restart: unless-stopped
     environment:
-      - TRAKT_CLIENT_ID=${TRAKT_CLIENT_ID}
       - ADMIN_PASSWORD=${ADMIN_PASSWORD}
     volumes:
       - wrapped-data:/data

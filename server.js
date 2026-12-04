@@ -14,7 +14,6 @@ const limit = (name, max, win) => (req, res, next) => {
 };
 app.use(express.json({ limit: '10kb' }));
 app.use('/api/stremio', limit('s', 8, 15 * 60e3),  require('./api/stremio.js'));
-app.use('/api/trakt', limit('t', 30, 15 * 60e3),  require('./api/trakt.js'));
 app.use('/api/config', require('./api/config.js'));
 app.use('/api/admin', require('./api/admin.js'));
 app.get('/admin', (q, r) => r.sendFile(path.join(__dirname, 'public', 'admin.html')));

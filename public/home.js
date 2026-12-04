@@ -6,7 +6,9 @@ const intro = $('#intro');
 const skip = $('#skip');
 const landing = $('#land');
 const story = $('#story');
-const introKey = 'wrappedio.intro.2026';
+const introKey = 'wrappedio.intro.stremio.2026';
+const introDuration = 4300;
+intro.style.setProperty('--intro-duration', `${introDuration}ms`);
 let introTimer;
 let introExitTimer;
 let introReturnFocus;
@@ -24,7 +26,7 @@ function playIntro() {
   intro.hidden = false;
   skip.focus({ preventScroll: true });
   try { sessionStorage.setItem(introKey, '1'); } catch {}
-  introTimer = setTimeout(closeIntro, 2400);
+  introTimer = setTimeout(closeIntro, introDuration);
 }
 
 function closeIntro() {
@@ -64,34 +66,8 @@ intro.addEventListener('keydown', event => {
 document.addEventListener('visibilitychange', playFirstIntro);
 playFirstIntro();
 
-const notes = {
-  stremio: 'Tes identifiants servent à lire ta bibliothèque. Ils ne sont jamais enregistrés.',
-  nuvio: 'Active la synchronisation Trakt dans Nuvio, rends ton profil Trakt public, puis entre ton pseudo.',
-  trakt: 'Ton profil Trakt doit être public. Seul ton pseudo est utilisé.',
-};
 const form = $('#f');
-const sources = [...document.querySelectorAll('.tabs button')];
 const submit = $('#btn');
-let source = 'stremio';
-
-function selectSource(nextSource) {
-  source = nextSource;
-  const useStremio = source === 'stremio';
-  for (const button of sources) {
-    button.setAttribute('aria-pressed', String(button.dataset.s === source));
-  }
-  $('#fs').hidden = !useStremio;
-  $('#ft').hidden = useStremio;
-  $('#em').disabled = !useStremio;
-  $('#pw').disabled = !useStremio;
-  $('#tu').disabled = useStremio;
-  $('#note').textContent = notes[source];
-  $('#err').textContent = '';
-}
-
-for (const button of sources) {
-  button.addEventListener('click', () => selectSource(button.dataset.s));
-}
 
 form.addEventListener('submit', async event => {
   event.preventDefault();
@@ -100,16 +76,13 @@ form.addEventListener('submit', async event => {
   submit.disabled = true;
   submit.textContent = 'Chargement…';
   form.setAttribute('aria-busy', 'true');
-  for (const button of sources) button.disabled = true;
 
   try {
-    const response = source === 'stremio'
-      ? await fetch('/api/stremio', {
-          method: 'POST',
-          headers: { 'content-type': 'application/json' },
-          body: JSON.stringify({ email: $('#em').value, password: $('#pw').value }),
-        })
-      : await fetch('/api/trakt?user=' + encodeURIComponent($('#tu').value.trim()));
+    const response = await fetch('/api/stremio', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ email: $('#em').value, password: $('#pw').value }),
+    });
     const data = await response.json().catch(() => ({}));
     if (!response.ok || !Array.isArray(data.items)) {
       throw new Error(data.error || 'Une erreur est survenue. Réessaie.');
@@ -123,7 +96,6 @@ form.addEventListener('submit', async event => {
     submit.disabled = false;
     submit.textContent = 'Voir mon récap';
     form.removeAttribute('aria-busy');
-    for (const button of sources) button.disabled = false;
   }
 });
 
@@ -243,7 +215,7 @@ function showSlide() {
   const share = $('#share');
   if (share) {
     share.addEventListener('click', async () => {
-      const text = `Mon récap 2026 : ${share.dataset.hours} h de streaming !`;
+      const text = `Mon récap Stremio 2026 : ${share.dataset.hours} h de streaming !`;
       try {
         if (navigator.share) await navigator.share({ text, url: location.origin });
         else {

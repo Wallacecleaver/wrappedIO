@@ -21,7 +21,7 @@ module.exports = async (req, res) => {
       items.push({ id: it._id, name: it.name, type: it.type === 'movie' ? 'movie' : 'show', poster: it.poster,
         minutes: Math.round(s.timeWatched / 60000), watches: s.timesWatched || 1, months: { [last.getMonth()]: Math.round(s.timeWatched / 60000) } });
     }
-    try { store.record('stremio', items); } catch {}
+    try { store.record(items); } catch {}
     res.json({ source: 'stremio', approx: true, items });
   } catch (e) { res.status(502).json({ error: 'Stremio injoignable pour le moment.' }); }
 };
